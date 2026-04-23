@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR & CO. — Digital Agency, Bangalore</title>
+  <meta name="description" content="NOIR & CO. is a Bangalore-based digital agency building quiet-luxury brand, product, and marketing systems for ambitious companies worldwide." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body class="home-page">
+
+  <!-- Preloader / Flow Stage -->
+  <div class="flow-stage" aria-hidden="false">
+    <canvas id="flow-canvas"></canvas>
+    <div class="flow-noise"></div>
+    <div class="flow-vignette"></div>
+
+    <header class="flow-header">
+      <div class="hk-l">
+        <span>NOIR &amp; CO.</span>
+        <span class="hk-sep"></span>
+        <span>EST. MMXIX</span>
+      </div>
+      <div class="hk-r">
+        <span>INDEX · 01 / 10</span>
+        <span class="hk-sep"></span>
+        <span>BANGALORE</span>
+      </div>
+    </header>
+
+    <div class="flow-mark">
+      <div class="eyebrow">Digital Agency</div>
+      <h1>NOIR <em>&amp;</em> CO.</h1>
+      <div class="tagline">
+        Bangalore <span class="dot"></span> Kuwait <span class="dot"></span> Dubai <span class="dot"></span> Sydney <span class="dot"></span> New York
+      </div>
+    </div>
+
+    <div class="flow-enter">
+      <button class="flow-enter-btn" aria-label="Enter portfolio">
+        Enter the work
+        <span class="arrow">&rarr;</span>
+      </button>
+    </div>
+
+    <footer class="flow-footer">
+      <div>Volume I <span style="opacity:0.4"> / </span> 2019 &ndash; 2026</div>
+      <div class="coords">12.9716&deg; N · 77.5946&deg; E</div>
+    </footer>
+  </div>
+
+  <div class="flow-scrim"></div>
+
+  <!-- Portfolio Grid -->
+  <section class="grid-stage" aria-label="Portfolio">
+    <header class="grid-top">
+      <div>
+        <div class="brand">NOIR <em>&amp;</em> CO.</div>
+        <div class="tagline" style="margin-top:6px">Selected Work &middot; Volume I</div>
+      </div>
+      <div class="meta">
+        <span><b>32</b> Clients</span>
+        <span><b>5</b> Regions</span>
+        <span><b>2019</b> &mdash; <b>2026</b></span>
+      </div>
+    </header>
+    <div class="grid-container" id="grid-container">
+      <!-- cells injected below -->
+    </div>
+  </section>
+
+  <button class="grid-back-btn" aria-label="Back to preloader">
+    <span class="x-icon"></span>
+    Close index
+  </button>
+
+  <!-- 32 grid cells rendered inline -->
+  <script>
+    // Client roster — duplicated here so the file opens via file://
+    // (CORS blocks fetch() of local JSON in some browsers when double-clicked).
+    const CLIENTS = [
+      {"id":"01","slug":"vertex-dynamics","name":"Vertex Dynamics","industry":"Enterprise Tech","location":"New York, USA","color":"#D4AF37"},
+      {"id":"02","slug":"meridian-capital","name":"Meridian Capital","industry":"Finance","location":"San Francisco, USA","color":"#B8860B"},
+      {"id":"03","slug":"coastal-ventures","name":"Coastal Ventures","industry":"Real Estate","location":"Los Angeles, USA","color":"#C0C0C0"},
+      {"id":"04","slug":"stellar-brands","name":"Stellar Brands","industry":"Lifestyle","location":"Miami, USA","color":"#E5E4E2"},
+      {"id":"05","slug":"al-mansour-holdings","name":"Al-Mansour Holdings","industry":"Diversified","location":"Kuwait City, Kuwait","color":"#D4AF37"},
+      {"id":"06","slug":"gulf-pearl-trading","name":"Gulf Pearl Trading","industry":"Commodities","location":"Kuwait City, Kuwait","color":"#E6BE8A"},
+      {"id":"07","slug":"kuwait-falcon-logistics","name":"Kuwait Falcon Logistics","industry":"Logistics","location":"Kuwait City, Kuwait","color":"#B87333"},
+      {"id":"08","slug":"desert-rose-luxury","name":"Desert Rose Luxury","industry":"Hospitality","location":"Kuwait City, Kuwait","color":"#C8A882"},
+      {"id":"09","slug":"burj-azure-real-estate","name":"Burj Azure Real Estate","industry":"Real Estate","location":"Dubai, UAE","color":"#4A90E2"},
+      {"id":"10","slug":"dune-capital-partners","name":"Dune Capital Partners","industry":"Private Equity","location":"Dubai, UAE","color":"#CD853F"},
+      {"id":"11","slug":"emirates-gold-traders","name":"Emirates Gold Traders","industry":"Precious Metals","location":"Dubai, UAE","color":"#D4AF37"},
+      {"id":"12","slug":"palm-horizon-hotels","name":"Palm Horizon Hotels","industry":"Hospitality","location":"Dubai, UAE","color":"#F4E4BC"},
+      {"id":"13","slug":"dubai-tech-ventures","name":"Dubai Tech Ventures","industry":"Venture Capital","location":"Dubai, UAE","color":"#4169E1"},
+      {"id":"14","slug":"outback-digital","name":"Outback Digital","industry":"Media","location":"Perth, Australia","color":"#CC5500"},
+      {"id":"15","slug":"sydney-harbour-group","name":"Sydney Harbour Group","industry":"Luxury Real Estate","location":"Sydney, Australia","color":"#5F9EA0"},
+      {"id":"16","slug":"kangaroo-creative","name":"Kangaroo Creative","industry":"Creative Agency","location":"Melbourne, Australia","color":"#FF6B35"},
+      {"id":"17","slug":"melbourne-industries","name":"Melbourne Industries","industry":"Manufacturing","location":"Melbourne, Australia","color":"#708090"},
+      {"id":"18","slug":"bengaluru-biotech","name":"Bengaluru Biotech","industry":"Biotech","location":"Bangalore, India","color":"#10B981"},
+      {"id":"19","slug":"royal-mysore-spices","name":"Royal Mysore Spices","industry":"FMCG","location":"Mysore, India","color":"#DC143C"},
+      {"id":"20","slug":"karnataka-textiles","name":"Karnataka Textiles","industry":"Textiles","location":"Bangalore, India","color":"#800020"},
+      {"id":"21","slug":"indiranagar-eats","name":"Indiranagar Eats","industry":"F&B","location":"Bangalore, India","color":"#F97316"},
+      {"id":"22","slug":"koramangala-tech-hub","name":"Koramangala Tech Hub","industry":"Coworking","location":"Bangalore, India","color":"#6366F1"},
+      {"id":"23","slug":"mg-road-fashion","name":"MG Road Fashion","industry":"Fashion","location":"Bangalore, India","color":"#EC4899"},
+      {"id":"24","slug":"whitefield-it-solutions","name":"Whitefield IT Solutions","industry":"IT Services","location":"Bangalore, India","color":"#0EA5E9"},
+      {"id":"25","slug":"jayanagar-jewels","name":"Jayanagar Jewels","industry":"Jewelry","location":"Bangalore, India","color":"#FBBF24"},
+      {"id":"26","slug":"electronic-city-systems","name":"Electronic City Systems","industry":"Enterprise Software","location":"Bangalore, India","color":"#14B8A6"},
+      {"id":"27","slug":"hsr-innovations","name":"HSR Innovations","industry":"Consumer Tech","location":"Bangalore, India","color":"#A855F7"},
+      {"id":"28","slug":"mumbai-mercantile","name":"Mumbai Mercantile","industry":"Trading House","location":"Mumbai, India","color":"#EF4444"},
+      {"id":"29","slug":"delhi-dynamic-media","name":"Delhi Dynamic Media","industry":"Media","location":"New Delhi, India","color":"#F59E0B"},
+      {"id":"30","slug":"chennai-chronicles","name":"Chennai Chronicles","industry":"Publishing","location":"Chennai, India","color":"#7C3AED"},
+      {"id":"31","slug":"hyderabad-hype","name":"Hyderabad Hype","industry":"Events","location":"Hyderabad, India","color":"#EC4899"},
+      {"id":"32","slug":"goa-getaways","name":"Goa Getaways","industry":"Travel","location":"Goa, India","color":"#06B6D4"}
+    ];
+
+    const container = document.getElementById('grid-container');
+    CLIENTS.forEach(c => {
+      const cell = document.createElement('div');
+      cell.className = 'grid-cell';
+      cell.setAttribute('data-href', `clients/${c.slug}.html`);
+      cell.setAttribute('data-color', c.color);
+      cell.setAttribute('data-name', c.name);
+      cell.innerHTML = `
+        <div class="hover-tint" style="background:${c.color}"></div>
+        <div class="wash" style="background:radial-gradient(ellipse at 70% 30%, ${c.color}33, transparent 60%)"></div>
+        <div class="cell-top">
+          <span class="num">${c.id} / 32</span>
+          <span class="dot-ind"></span>
+        </div>
+        <div class="cell-body">
+          <div class="cell-name">${c.name}</div>
+          <div class="cell-loc">${c.location}</div>
+          <div class="cell-indstry">${c.industry}</div>
+        </div>
+      `;
+      container.appendChild(cell);
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

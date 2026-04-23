@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOIR & CO. — INFINITE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Custom crosshair cursor -->
+<div class="cursor">
+  <div class="cursor-dot"></div>
+  <div class="cursor-cross"></div>
+  <div class="cursor-coords">x: 0  y: 0</div>
+</div>
+
+<!-- Wordmark -->
+<div class="wordmark">
+  <span class="gold">NOIR &amp; CO.</span>
+  <span class="dim"> · </span>
+  <span>INFINITE MAP</span>
+</div>
+
+<!-- Zoom controls -->
+<div class="zoom-ctl">
+  <button class="zoom-in" title="Zoom in">+</button>
+  <button class="zoom-out" title="Zoom out">−</button>
+  <button class="zoom-fit fit" title="Fit all">FIT</button>
+</div>
+
+<div class="zoom-level">ZOOM · <b>100%</b></div>
+
+<!-- Hint -->
+<div class="hint">
+  DRAG to pan
+  <span class="sep">·</span>
+  SCROLL to zoom
+  <span class="sep">·</span>
+  CLICK to enter
+</div>
+
+<!-- Stage -->
+<div class="stage">
+  <div class="canvas">
+    <div class="grid-layer">
+      <div class="grid-major"></div>
+      <div class="grid-minor"></div>
+      <div class="grid-dots"></div>
+    </div>
+    <svg class="connections" xmlns="http://www.w3.org/2000/svg"></svg>
+    <!-- Nodes injected here -->
+  </div>
+</div>
+
+<!-- Minimap -->
+<div class="minimap">
+  <div class="minimap-label">MAP · 32 CLIENTS</div>
+  <div class="minimap-inner">
+    <div class="minimap-viewport"></div>
+  </div>
+</div>
+
+<!-- Zoom overlay for page transitions -->
+<div class="zoom-overlay"></div>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+<!-- Client data -->
+<script src="data.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>

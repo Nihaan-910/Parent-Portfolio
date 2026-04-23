@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOIR & CO. — DEPTH</title>
+<meta name="description" content="A cinematic multi-layer portfolio for NOIR & CO., a Bangalore marketing agency. Descend through 32 rooms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+
+<!-- Cursor -->
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<!-- Preloader -->
+<div class="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-mark">NOIR &amp; CO.</div>
+    <div class="preloader-bar"><span></span></div>
+    <div class="preloader-text">entering the foyer</div>
+  </div>
+</div>
+
+<!-- Stage (5 parallax layers) -->
+<div class="stage" aria-hidden="true">
+
+  <!-- Layer 1: back. sun + starfield -->
+  <div class="layer layer-1" data-layer="1">
+    <div class="sun"></div>
+    <div class="sun-disc"></div>
+    <div class="starfield"></div>
+  </div>
+
+  <!-- Layer 2: distant skyline (gold hairlines on black) -->
+  <div class="layer layer-2" data-layer="2">
+    <svg class="skyline-far" viewBox="0 0 1600 400" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="farFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a0a0a"/>
+          <stop offset="1" stop-color="#020203"/>
+        </linearGradient>
+      </defs>
+      <!-- Silhouettes -->
+      <path d="M0,400 L0,280 L60,280 L60,230 L130,230 L130,290 L200,290 L200,210 L250,210 L250,260 L330,260 L330,180 L400,180 L400,240 L470,240 L470,150 L540,150 L540,220 L640,220 L640,170 L720,170 L720,250 L800,250 L800,120 L870,120 L870,200 L950,200 L950,170 L1030,170 L1030,240 L1100,240 L1100,190 L1190,190 L1190,260 L1280,260 L1280,170 L1360,170 L1360,220 L1440,220 L1440,180 L1520,180 L1520,250 L1600,250 L1600,400 Z"
+            fill="url(#farFill)" stroke="#D4AF37" stroke-width=".5" opacity=".9"/>
+      <!-- Thin windows -->
+      <g stroke="#D4AF37" stroke-width=".3" opacity=".35">
+        <line x1="80" y1="250" x2="80" y2="290"/>
+        <line x1="160" y1="260" x2="160" y2="300"/>
+        <line x1="220" y1="230" x2="220" y2="290"/>
+        <line x1="360" y1="200" x2="360" y2="260"/>
+        <line x1="430" y1="180" x2="430" y2="240"/>
+        <line x1="500" y1="180" x2="500" y2="220"/>
+        <line x1="560" y1="170" x2="560" y2="220"/>
+        <line x1="680" y1="200" x2="680" y2="250"/>
+        <line x1="760" y1="180" x2="760" y2="250"/>
+        <line x1="830" y1="140" x2="830" y2="200"/>
+        <line x1="900" y1="140" x2="900" y2="200"/>
+        <line x1="980" y1="180" x2="980" y2="240"/>
+        <line x1="1060" y1="200" x2="1060" y2="240"/>
+        <line x1="1140" y1="210" x2="1140" y2="260"/>
+        <line x1="1230" y1="210" x2="1230" y2="260"/>
+        <line x1="1320" y1="190" x2="1320" y2="260"/>
+        <line x1="1400" y1="200" x2="1400" y2="240"/>
+        <line x1="1480" y1="200" x2="1480" y2="250"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Layer 3: middle monoliths row -->
+  <div class="layer layer-3" data-layer="3">
+    <div class="monoliths">
+      <div class="monolith" data-num="09" style="height:180px;"></div>
+      <div class="monolith" data-num="14" style="height:260px;"></div>
+      <div class="monolith" data-num="21" style="height:210px;"></div>
+      <div class="monolith" data-num="07" style="height:240px;"></div>
+      <div class="monolith" data-num="18" style="height:190px;"></div>
+      <div class="monolith" data-num="25" style="height:250px;"></div>
+      <div class="monolith" data-num="02" style="height:220px;"></div>
+    </div>
+  </div>
+
+  <!-- Layer 4: closer silhouettes + fog -->
+  <div class="layer layer-4" data-layer="4">
+    <svg class="skyline-near" viewBox="0 0 1600 500" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="nearFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#080808"/>
+          <stop offset="1" stop-color="#010102"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,500 L0,360 L90,360 L90,300 L170,300 L170,380 L260,380 L260,280 L350,280 L350,350 L430,350 L430,260 L540,260 L540,340 L650,340 L650,290 L760,290 L760,380 L860,380 L860,270 L970,270 L970,340 L1070,340 L1070,300 L1180,300 L1180,370 L1280,370 L1280,280 L1380,280 L1380,350 L1480,350 L1480,310 L1600,310 L1600,500 Z"
+            fill="url(#nearFill)" stroke="#D4AF37" stroke-width=".6" opacity=".95"/>
+    </svg>
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+    <div class="fog fog-3"></div>
+  </div>
+
+  <!-- Layer 5: foreground title + vignette -->
+  <div class="layer layer-5" data-layer="5">
+    <div class="foreground">
+      <h1 class="hero-title">
+        NOIR <span class="amp">&amp;</span> CO.
+        <span class="sub">DEPTH · TEN OF TEN</span>
+      </h1>
+    </div>
+  </div>
+
+</div>
+
+<div class="vignette"></div>
+
+<!-- Global UI -->
+<div class="ui-top-left">
+  <div class="mark">NOIR &amp; CO.</div>
+  <div class="sub">Bangalore — Est. 2017</div>
+</div>
+
+<div class="ui-top-right">
+  <div class="depth-meter"><div class="depth-meter-fill"></div></div>
+  <div class="room-counter"><span class="current">01</span> <span class="total">/ 32</span></div>
+</div>
+
+<div class="ui-bottom-center">
+  <span>scroll to move</span>
+  <span class="dot"></span>
+  <span>click to enter</span>
+</div>
+
+<!-- Room title overlay (fixed, content swapped on scroll) -->
+<div class="room-title">
+  <div class="room-title-inner">
+    <div class="spotlight"></div>
+    <div class="room-card" data-hover data-slug="">
+      <div class="room-idx">ROOM 01 / 32</div>
+      <div class="room-name">Vertex Dynamics</div>
+      <div class="room-meta">Enterprise Tech — New York, USA</div>
+      <div class="room-tagline">Infrastructure at scale.</div>
+      <div class="enter-hint">
+        <span>enter room</span>
+        <span class="arrow"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scroller (invisible spacer that drives scroll events) -->
+<div class="rooms-track">
+  <div class="room-scroller"></div>
+</div>
+
+<!-- Dive transition overlays -->
+<div class="dive-flash"></div>
+<div class="dive-overlay"></div>
+
+<!-- Data -->
+<script src="data.js"></script>
+<!-- Libs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

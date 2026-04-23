@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOIR & CO. — Cosmos · 32 Clients · One Galaxy</title>
+  <meta name="description" content="NOIR & CO. — a Bangalore digital agency. A galaxy of 32 client stories orbiting one house." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+  <!-- import map so we can use bare module specifiers -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div class="cosmos-loader" id="cosmos-loader">
+    <div class="cosmos-loader__word">N O I R &nbsp;&amp;&nbsp; C O.</div>
+    <div class="cosmos-loader__bar">
+      <div class="cosmos-loader__fill" id="loader-fill"></div>
+    </div>
+    <div class="cosmos-loader__msg" id="loader-msg">CALIBRATING ORBITS</div>
+  </div>
+
+  <!-- ============ 3D CANVAS ============ -->
+  <canvas class="cosmos-canvas" id="cosmos-canvas"></canvas>
+
+  <!-- ============ CENTER BRAND MARK (HTML overlay) ============ -->
+  <div class="brand-mark">
+    <div class="brand-mark__word">NOIR <span class="brand-mark__amp">&amp;</span> CO.</div>
+    <div class="brand-mark__sub">BANGALORE · DIGITAL STUDIO · EST 2018</div>
+  </div>
+
+  <!-- ============ CORNER CROSSHAIRS ============ -->
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- ============ CHROME STRIPS ============ -->
+  <div class="cosmos-overlay">
+    <div class="chrome-tl">
+      NOIR &amp; CO. <span class="chrome-accent">·</span> 32 CLIENTS <span class="chrome-accent">·</span> ONE GALAXY<br />
+      <span style="opacity:0.6">MISSION 02 / 10 · COSMOS</span>
+    </div>
+
+    <div class="chrome-tr">
+      12.9716°N · 77.5946°E<br />
+      <span style="opacity:0.6">BANGALORE, EARTH</span>
+    </div>
+
+    <div class="chrome-bl">
+      <span class="chrome-accent">■</span> SYSTEM ONLINE<br />
+      <span style="opacity:0.6">ORBITS LIVE · HOVER TO INSPECT</span>
+    </div>
+
+    <div class="chrome-br">
+      DRAG TO ORBIT <span class="chrome-accent">·</span> CLICK TO ENTER<br />
+      <span style="opacity:0.6">SCROLL TO ZOOM</span>
+    </div>
+  </div>
+
+  <!-- ============ LEGEND (right) ============ -->
+  <aside class="legend" id="legend">
+    <div class="legend__title">Constellation Index</div>
+    <!-- filled by JS -->
+  </aside>
+
+  <!-- ============ PLANET TOOLTIP ============ -->
+  <div class="planet-tooltip" id="planet-tooltip">
+    <div class="planet-tooltip__id" id="tooltip-id">CLIENT #00</div>
+    <div class="planet-tooltip__name" id="tooltip-name">—</div>
+    <div class="planet-tooltip__meta" id="tooltip-meta"></div>
+  </div>
+
+  <!-- ============ WARP OVERLAYS ============ -->
+  <div class="warp-blur" id="warp-blur"></div>
+  <div class="warp-flash" id="warp-flash"></div>
+
+  <!-- Shared client dataset (works via file://) -->
+  <script src="assets/clients-data.js"></script>
+
+  <script type="module" src="assets/cosmos.js"></script>
+</body>
+</html>

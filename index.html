@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOIR &amp; CO. — Ten Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Cormorant+Garamond:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400;0,600&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #070707;
+    --bg-2: #0d0d0d;
+    --gold: #D4AF37;
+    --gold-hi: #f4d683;
+    --silver: #C0C0C0;
+    --fg: #ededed;
+    --muted: #6a6a6a;
+    --hair: rgba(212, 175, 55, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* -------- BACKGROUND GRID + GRAIN -------- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.035) 1px, transparent 1px);
+    background-size: 90px 90px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.69 0 0 0 0 0.22 0 0 0 0.06 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+    mix-blend-mode: overlay;
+    opacity: 0.4;
+  }
+
+  /* -------- TOP NAV -------- */
+  .topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px;
+    background: rgba(7, 7, 7, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--hair);
+  }
+  .topbar .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+  }
+  .topbar .brand em { font-style: italic; color: var(--gold-hi); }
+  .topbar nav {
+    display: flex;
+    gap: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .topbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .topbar nav a:hover { color: var(--gold); }
+  .topbar .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* -------- HERO -------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 48px 60px;
+    z-index: 2;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(1200px 500px at 20% 20%, rgba(212,175,55,0.08), transparent 60%),
+      radial-gradient(900px 400px at 80% 80%, rgba(192,192,192,0.04), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(64px, 10vw, 188px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    max-width: 1400px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero p {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.6;
+    color: var(--silver);
+    max-width: 640px;
+    margin-top: 40px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 60px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--hair);
+    max-width: 900px;
+  }
+  .hero-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .scroll-cue {
+    position: absolute;
+    bottom: 32px;
+    left: 48px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    text-transform: uppercase;
+    animation: blink 2.8s ease-in-out infinite;
+  }
+  .scroll-cue::before {
+    content: '↓ ';
+    color: var(--gold);
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  /* -------- SECTIONS (one per concept) -------- */
+  .concept {
+    position: relative;
+    z-index: 2;
+    min-height: 85vh;
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    border-top: 1px solid var(--hair);
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .concept.rev { grid-template-columns: 1fr 1.1fr; }
+  .concept.rev .preview { order: 2; }
+  .concept.rev .meta-block { order: 1; }
+  .concept .preview {
+    aspect-ratio: 4 / 3;
+    background: var(--bg-2);
+    border: 1px solid var(--hair);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 1px 0 rgba(212,175,55,0.1) inset;
+    transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.7s;
+  }
+  .concept:hover .preview {
+    transform: translateY(-6px);
+    box-shadow: 0 60px 140px rgba(0,0,0,0.8), 0 0 0 1px var(--gold) inset;
+  }
+  .concept .meta-block {
+    padding: 20px 0;
+  }
+  .concept .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .concept .num::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--hair);
+  }
+  .concept h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(48px, 6vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .concept h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .concept .desc {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--silver);
+    max-width: 560px;
+    margin-bottom: 32px;
+  }
+  .concept .traits {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .concept .trait {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--hair);
+    padding: 6px 12px;
+    border-radius: 2px;
+  }
+  .concept .enter {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 28px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .concept .enter::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-101%);
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1);
+  }
+  .concept .enter:hover { color: var(--bg); }
+  .concept .enter:hover::before { transform: translateX(0); }
+  .concept .enter span { position: relative; z-index: 2; }
+  .concept .enter .arrow { position: relative; z-index: 2; transition: transform 0.4s; }
+  .concept .enter:hover .arrow { transform: translateX(6px); }
+
+  /* -------- PREVIEW VIGNETTES — one custom per concept -------- */
+
+  /* 01 FLOW — generative mesh + grid corner */
+  .pv-flow {
+    background:
+      radial-gradient(400px 300px at 30% 40%, rgba(212,175,55,0.35), transparent 60%),
+      radial-gradient(300px 240px at 70% 70%, rgba(244,214,131,0.25), transparent 60%),
+      radial-gradient(200px 180px at 80% 30%, rgba(212,175,55,0.2), transparent 60%),
+      #0a0a0a;
+    filter: blur(0.3px);
+  }
+  .pv-flow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.22) 1px, transparent 1px);
+    background-size: 12.5% 25%;
+  }
+  .pv-flow::after {
+    content: 'NOIR & CO.';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    letter-spacing: 0.3em;
+    color: rgba(237,237,237,0.82);
+    mix-blend-mode: screen;
+  }
+
+  /* 02 COSMOS — 3D orbit */
+  .pv-cosmos {
+    background: radial-gradient(ellipse at center, #0b0b20 0%, #050510 70%);
+  }
+  .pv-cosmos .orbit {
+    position: absolute;
+    top: 50%; left: 50%;
+    border: 1px solid rgba(212,175,55,0.14);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .pv-cosmos .orbit:nth-child(1) { width: 200px; height: 200px; animation: cosmoSpin 18s linear infinite; }
+  .pv-cosmos .orbit:nth-child(2) { width: 320px; height: 320px; animation: cosmoSpin 26s linear infinite reverse; }
+  .pv-cosmos .orbit:nth-child(3) { width: 460px; height: 460px; animation: cosmoSpin 34s linear infinite; }
+  .pv-cosmos .planet {
+    position: absolute;
+    width: 16px; height: 16px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 22px var(--gold);
+    top: -8px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .pv-cosmos .planet.p2 { background: #6aa8ff; box-shadow: 0 0 22px #6aa8ff; width: 12px; height: 12px; top: -6px; }
+  .pv-cosmos .planet.p3 { background: #f7b0a1; box-shadow: 0 0 22px #f7b0a1; width: 18px; height: 18px; top: -9px; }
+  .pv-cosmos .core {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px; height: 40px;
+    background: radial-gradient(circle, #f4d683 0%, #D4AF37 60%, transparent 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 80px rgba(212,175,55,0.7);
+  }
+  .pv-cosmos .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 80% 60%, #fff, transparent),
+      radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+      radial-gradient(1px 1px at 90% 20%, #fff, transparent),
+      radial-gradient(1px 1px at 10% 90%, #fff, transparent),
+      radial-gradient(1px 1px at 60% 10%, #fff, transparent),
+      radial-gradient(1px 1px at 70% 40%, #fff, transparent),
+      radial-gradient(1px 1px at 30% 60%, #fff, transparent);
+    opacity: 0.6;
+  }
+  @keyframes cosmoSpin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* 03 HORIZON — editorial magazine */
+  .pv-horizon {
+    background: #1a1a1a;
+    display: flex;
+  }
+  .pv-horizon .page {
+    flex: 1;
+    padding: 32px 24px;
+    border-right: 1px solid rgba(192,192,192,0.18);
+    font-family: 'EB Garamond', serif;
+    color: #d8d8d8;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pv-horizon .page:last-child { border-right: none; background: #0f0f0f; }
+  .pv-horizon .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: #888;
+    text-transform: uppercase;
+  }
+  .pv-horizon .big {
+    font-size: 42px;
+    line-height: 0.95;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.015em;
+    color: #ededed;
+  }
+  .pv-horizon .plate {
+    width: 60%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(192,192,192,0.28);
+    margin: auto;
+    position: relative;
+  }
+  .pv-horizon .plate::before,
+  .pv-horizon .plate::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(192,192,192,0.35);
+    border-radius: 50%;
+  }
+  .pv-horizon .plate::after {
+    inset: 22%;
+    border-radius: 0;
+    border: 1px solid rgba(192,192,192,0.5);
+    transform: rotate(45deg);
+  }
+
+  /* 04 MATRIX — terminal */
+  .pv-matrix {
+    background: #0a0a0a;
+    font-family: 'JetBrains Mono', monospace;
+    color: #f6b03c;
+    padding: 24px 28px;
+    font-size: 12px;
+    line-height: 1.55;
+    overflow: hidden;
+  }
+  .pv-matrix::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(246,176,60,0) 0px,
+      rgba(246,176,60,0) 2px,
+      rgba(246,176,60,0.04) 3px,
+      rgba(246,176,60,0) 4px
+    );
+    pointer-events: none;
+  }
+  .pv-matrix .pale { color: #8a7150; }
+  .pv-matrix .dim { color: #5a5040; }
+  .pv-matrix .cursor {
+    display: inline-block;
+    background: #f6b03c;
+    width: 8px; height: 14px;
+    vertical-align: middle;
+    animation: cursor 1.2s infinite;
+    margin-left: 3px;
+  }
+  @keyframes cursor { 50% { opacity: 0; } }
+
+  /* 05 CASCADE — card deck stack */
+  .pv-cascade {
+    background: #0c0c0c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pv-cascade .card-stack {
+    position: relative;
+    width: 180px;
+    height: 260px;
+    perspective: 1200px;
+  }
+  .pv-cascade .c {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #141414, #0a0a0a);
+    border: 1px solid rgba(212,175,55,0.35);
+    padding: 22px 18px;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--silver);
+    box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+  }
+  .pv-cascade .c:nth-child(1) { transform: translate(-30px, 8px) rotate(-8deg); background: linear-gradient(180deg, #1a0f0f, #0a0606); }
+  .pv-cascade .c:nth-child(2) { transform: translate(-15px, 4px) rotate(-4deg); }
+  .pv-cascade .c:nth-child(3) { transform: translate(0, 0) rotate(0); z-index: 3; }
+  .pv-cascade .c .num {
+    font-size: 56px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .pv-cascade .c .nm {
+    font-size: 14px;
+    color: var(--silver);
+  }
+  .pv-cascade .c .loc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* 06 CHRONOS — vertical timeline */
+  .pv-chronos {
+    background: radial-gradient(ellipse at 50% 40%, #101010 0%, #070707 80%);
+    padding: 32px;
+    display: flex;
+  }
+  .pv-chronos .spine {
+    width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    margin: 0 32px;
+    position: relative;
+  }
+  .pv-chronos .dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 16px var(--gold);
+  }
+  .pv-chronos .dot.d1 { top: 20%; }
+  .pv-chronos .dot.d2 { top: 50%; }
+  .pv-chronos .dot.d3 { top: 80%; }
+  .pv-chronos .entries {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .pv-chronos .entry {
+    color: var(--silver);
+  }
+  .pv-chronos .entry .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .pv-chronos .entry .title {
+    font-size: 20px;
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .pv-chronos .year {
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    color: rgba(212,175,55,0.25);
+    line-height: 0.9;
+    font-style: italic;
+  }
+
+  /* 07 LIQUID — morphing blob */
+  .pv-liquid {
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .pv-liquid svg {
+    width: 80%;
+    height: 80%;
+  }
+  .pv-liquid .droplet {
+    fill: url(#goldGrad);
+    filter: url(#gooey);
+    animation: blobShift 8s ease-in-out infinite;
+  }
+  @keyframes blobShift {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    33% { transform: scale(1.08) rotate(120deg); }
+    66% { transform: scale(0.95) rotate(240deg); }
+  }
+
+  /* 08 BRUTAL — type slam */
+  .pv-brutal {
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pv-brutal::before {
+    content: 'NOIR · NOIR · NOIR · NOIR · NOIR · NOIR · NOIR · NOIR ·';
+    position: absolute;
+    top: 12px;
+    left: -20%;
+    right: -20%;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: #FFD700;
+    white-space: nowrap;
+  }
+  .pv-brutal::after {
+    content: 'SHIP · SHIP · SHIP · SHIP · SHIP · SHIP · SHIP · SHIP ·';
+    position: absolute;
+    bottom: 12px;
+    left: -20%;
+    right: -20%;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .pv-brutal .slam {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(28px, 5vw, 54px);
+    line-height: 0.9;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  .pv-brutal .slam .hi { color: #FFD700; }
+  .pv-brutal .slam .inv {
+    background: #fff;
+    color: #000;
+    padding: 2px 8px;
+    display: inline-block;
+    transform: rotate(-2deg);
+  }
+  .pv-brutal .meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #FFD700;
+    letter-spacing: 0.25em;
+    margin-top: 14px;
+    text-transform: uppercase;
+  }
+
+  /* 09 DEPTH — parallax layers */
+  .pv-depth {
+    background: linear-gradient(180deg, #0a0a18 0%, #050508 100%);
+    overflow: hidden;
+  }
+  .pv-depth .layer {
+    position: absolute;
+    inset: 0;
+  }
+  .pv-depth .l1 {
+    background: radial-gradient(circle 70px at 70% 28%, rgba(212,175,55,0.65), transparent);
+  }
+  .pv-depth .l2 svg {
+    position: absolute;
+    bottom: 30%;
+    width: 100%;
+    height: 35%;
+    opacity: 0.4;
+  }
+  .pv-depth .l3 {
+    background: linear-gradient(180deg, transparent 65%, rgba(212,175,55,0.08) 75%, rgba(0,0,0,0.6) 100%);
+  }
+  .pv-depth .monolith {
+    position: absolute;
+    bottom: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(180deg, rgba(192,192,192,0.2), rgba(212,175,55,0.1));
+    border: 1px solid rgba(212,175,55,0.4);
+    box-shadow: 0 -20px 60px rgba(212,175,55,0.2);
+  }
+  .pv-depth .monolith::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    width: 120px;
+    height: 40px;
+    background: radial-gradient(ellipse, rgba(212,175,55,0.3), transparent 70%);
+    transform: translateX(-50%);
+  }
+  .pv-depth .fg {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 18%;
+    background: linear-gradient(180deg, transparent, #000);
+  }
+
+  /* 10 INFINITE — canvas map */
+  .pv-infinite {
+    background: #0a0a0a;
+  }
+  .pv-infinite::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, rgba(212,175,55,0.18) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .pv-infinite .node {
+    position: absolute;
+    padding: 8px 12px;
+    border: 1px solid rgba(212,175,55,0.4);
+    background: rgba(14,14,14,0.85);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: #ededed;
+    text-transform: uppercase;
+    box-shadow: 0 0 18px rgba(212,175,55,0.12);
+  }
+  .pv-infinite .node::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-right: 8px;
+    vertical-align: middle;
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .pv-infinite .n1 { top: 20%; left: 22%; }
+  .pv-infinite .n2 { top: 55%; left: 62%; }
+  .pv-infinite .n3 { top: 75%; left: 25%; }
+  .pv-infinite .n4 { top: 30%; left: 68%; transform: rotate(-1deg); }
+  .pv-infinite svg.links {
+    position: absolute; inset: 0;
+    stroke: rgba(212,175,55,0.22);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+    fill: none;
+  }
+  .pv-infinite .crosshair {
+    position: absolute;
+    top: 40%; left: 44%;
+    width: 20px; height: 20px;
+    border: 1px solid var(--gold);
+    transform: translate(-50%, -50%);
+  }
+  .pv-infinite .crosshair::before,
+  .pv-infinite .crosshair::after {
+    content: '';
+    position: absolute;
+    background: var(--gold);
+  }
+  .pv-infinite .crosshair::before { top: 50%; left: -6px; right: -6px; height: 1px; }
+  .pv-infinite .crosshair::after { left: 50%; top: -6px; bottom: -6px; width: 1px; }
+
+  /* -------- FOOTER -------- */
+  footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 120px;
+    padding: 40px 48px;
+    border-top: 1px solid var(--hair);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  footer .sig { color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .topbar nav { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .concept { grid-template-columns: 1fr; gap: 40px; padding: 80px 24px; min-height: auto; }
+    .concept.rev .preview { order: 0; }
+    .concept.rev .meta-block { order: 1; }
+    .scroll-cue { left: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG filters for liquid preview -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f4d683"/>
+      <stop offset="60%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+    <filter id="gooey">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3"/>
+      <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="gooey"/>
+      <feBlend in="SourceGraphic" in2="gooey"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">NOIR <em>&amp;</em> CO.</div>
+  <nav>
+    <a href="#c01">01</a><a href="#c02">02</a><a href="#c03">03</a><a href="#c04">04</a><a href="#c05">05</a>
+    <a href="#c06">06</a><a href="#c07">07</a><a href="#c08">08</a><a href="#c09">09</a><a href="#c10">10</a>
+  </nav>
+  <div class="meta">Private · Index · v1.0</div>
+</header>
+
+<section class="hero">
+  <div class="hero-label">Internal · Portfolio Index · Ten Worlds</div>
+  <h1>Ten ways to walk<br/>a client through<br/><em>the same</em> thirty-two.</h1>
+  <p>NOIR &amp; CO. builds AI automation, software, websites, and social systems for thirty-two clients across Bangalore, Dubai, Kuwait, Sydney, New York and beyond. This page is the private parent — ten different portfolio concepts, each showing the same work through a different design ideology. Pick one. Or keep a few.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">10</div><div class="lbl">Concepts</div></div>
+    <div class="hero-stat"><div class="num">32</div><div class="lbl">Clients</div></div>
+    <div class="hero-stat"><div class="num">320</div><div class="lbl">Client Pages</div></div>
+    <div class="hero-stat"><div class="num">331</div><div class="lbl">Total Files</div></div>
+  </div>
+  <div class="scroll-cue">Scroll · Or jump via the top bar</div>
+</section>
+
+<!-- 01 FLOW -->
+<section class="concept" id="c01">
+  <div class="preview pv-flow"></div>
+  <div class="meta-block">
+    <div class="num">Concept 01 / 10 · FLOW</div>
+    <h2>A mesh that<br/>follows <em>the cursor</em>.</h2>
+    <p class="desc">A Google-Flow-inspired preloader: a slow generative mesh of warm gold on black that responds to the pointer. Step through into a tight 4×8 grid of all thirty-two clients. Quiet luxury. Black &amp; gold. The benchmark professional version.</p>
+    <div class="traits">
+      <span class="trait">WebGL mesh</span>
+      <span class="trait">Preloader</span>
+      <span class="trait">Grid · 4×8</span>
+      <span class="trait">Black &amp; gold</span>
+    </div>
+    <a class="enter" href="site-01-flow/index.html"><span>Enter · Flow</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 02 COSMOS -->
+<section class="concept rev" id="c02">
+  <div class="preview pv-cosmos">
+    <div class="stars"></div>
+    <div class="orbit"><div class="planet"></div></div>
+    <div class="orbit"><div class="planet p2"></div></div>
+    <div class="orbit"><div class="planet p3"></div></div>
+    <div class="core"></div>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 02 / 10 · COSMOS</div>
+    <h2>A private<br/><em>solar system</em>.</h2>
+    <p class="desc">A full Three.js cosmos. Thirty-two clients as glowing planets orbiting the NOIR wordmark. Drag to orbit, hover to isolate, click to warp into a client's world. The all-out maximalist version — the one a prospective client screenshots first.</p>
+    <div class="traits">
+      <span class="trait">Three.js</span>
+      <span class="trait">3D orbit</span>
+      <span class="trait">Warp transition</span>
+      <span class="trait">Bloom shader</span>
+    </div>
+    <a class="enter" href="site-02-cosmos/index.html"><span>Enter · Cosmos</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 03 HORIZON -->
+<section class="concept" id="c03">
+  <div class="preview pv-horizon">
+    <div class="page">
+      <div class="tag">No. 14 / 32 · Sydney</div>
+      <div class="big">Sydney<br/><em>Harbour</em><br/>Group.</div>
+      <div class="tag">Luxury Real Estate · 2024</div>
+    </div>
+    <div class="page">
+      <div class="tag">Plate II</div>
+      <div class="plate"></div>
+      <div class="tag">The primary site</div>
+    </div>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 03 / 10 · HORIZON</div>
+    <h2>An editorial,<br/><em>in motion</em>.</h2>
+    <p class="desc">A luxury print monograph rendered as a website. Horizontal-scroll through thirty-two "spreads" as if turning pages of an Issue I annual. Generous whitespace, restrained animation, perfect type. The site a Milanese architecture studio would send clients.</p>
+    <div class="traits">
+      <span class="trait">Horizontal scroll</span>
+      <span class="trait">Editorial</span>
+      <span class="trait">Type-first</span>
+      <span class="trait">Super-professional</span>
+    </div>
+    <a class="enter" href="site-03-horizon/index.html"><span>Enter · Horizon</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 04 MATRIX -->
+<section class="concept rev" id="c04">
+  <div class="preview pv-matrix">
+    <div><span class="pale">noir-os v4.7 · authenticated</span></div>
+    <div><span class="dim">booting portfolio session...</span></div>
+    <div><span class="pale">[OK]</span> 32 client records loaded</div>
+    <div><span class="pale">[OK]</span> rendering canvas</div>
+    <div style="margin-top:8px;"><span class="dim">type </span><span style="color:#f4d683;">help</span><span class="dim"> or </span><span style="color:#f4d683;">ls</span><span class="dim"> to begin.</span></div>
+    <div style="margin-top:12px;"><span class="pale">&gt;</span> ls</div>
+    <div><span class="dim">03  meridian-capital   SF · Finance   2024</span></div>
+    <div><span class="dim">07  kuwait-falcon     KWI · Logistics 2024</span></div>
+    <div><span class="pale">&gt;</span> open 14<span class="cursor"></span></div>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 04 / 10 · MATRIX</div>
+    <h2>A portfolio<br/>at <em>the prompt</em>.</h2>
+    <p class="desc">A live CLI. Type <code>ls</code>, get the roster. Type <code>open &lt;slug&gt;</code>, walk in. Each client page is a tmux-style dashboard — ASCII logo, profile.txt, work/ tree, metrics.log live-scrolling. Amber phosphor, not Matrix-movie green. Smart-hacker, not movie-hacker.</p>
+    <div class="traits">
+      <span class="trait">CLI</span>
+      <span class="trait">Keyboard-first</span>
+      <span class="trait">Autocomplete</span>
+      <span class="trait">CRT scanlines</span>
+    </div>
+    <a class="enter" href="site-04-matrix/index.html"><span>Enter · Matrix</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 05 CASCADE -->
+<section class="concept" id="c05">
+  <div class="preview pv-cascade">
+    <div class="card-stack">
+      <div class="c"><div class="loc">Kuwait City · 2024</div><div class="num">06</div><div class="nm">Gulf Pearl</div></div>
+      <div class="c"><div class="loc">San Francisco · 2024</div><div class="num">02</div><div class="nm">Meridian</div></div>
+      <div class="c"><div class="loc">Dubai · 2024</div><div class="num">09</div><div class="nm">Burj Azure</div></div>
+    </div>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 05 / 10 · CASCADE</div>
+    <h2>A deck of<br/><em>thirty-two</em>.</h2>
+    <p class="desc">Physical, weighty cards you actually throw off the top of the stack. Fan them out into a hand. Flip a card to see the back. Flick through with arrow keys. Click once to open into a full dossier. The tactile, playful version — the one people want to mess around with.</p>
+    <div class="traits">
+      <span class="trait">Draggable</span>
+      <span class="trait">Card physics</span>
+      <span class="trait">Flip 3D</span>
+      <span class="trait">Keyboard nav</span>
+    </div>
+    <a class="enter" href="site-05-cascade/index.html"><span>Enter · Cascade</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 06 CHRONOS -->
+<section class="concept rev" id="c06">
+  <div class="preview pv-chronos">
+    <div class="year">2024</div>
+    <div class="spine">
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+    </div>
+    <div class="entries">
+      <div class="entry"><div class="date">Mar · No. 14</div><div class="title">Sydney Harbour</div></div>
+      <div class="entry"><div class="date">Jun · No. 19</div><div class="title">Royal Mysore</div></div>
+      <div class="entry"><div class="date">Sep · No. 23</div><div class="title">MG Road Fashion</div></div>
+    </div>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 06 / 10 · CHRONOS</div>
+    <h2>A chronicle,<br/><em>year by year</em>.</h2>
+    <p class="desc">A vertical scroll-timeline through 2023 → 2025. A thin gold spine runs the full page; thirty-two dated entries alternate on either side. Each client page walks phase-by-phase — discovery, strategy, build, launch, results — like reading a signed letter. Narrative.</p>
+    <div class="traits">
+      <span class="trait">Timeline</span>
+      <span class="trait">ScrollTrigger</span>
+      <span class="trait">Year dividers</span>
+      <span class="trait">Narrative</span>
+    </div>
+    <a class="enter" href="site-06-chronos/index.html"><span>Enter · Chronos</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 07 LIQUID -->
+<section class="concept" id="c07">
+  <div class="preview pv-liquid">
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+      <g filter="url(#gooey)">
+        <circle class="droplet" cx="200" cy="200" r="80">
+          <animate attributeName="r" values="80;92;78;88;80" dur="7s" repeatCount="indefinite"/>
+        </circle>
+        <circle class="droplet" cx="120" cy="150" r="22">
+          <animate attributeName="cx" values="120;140;115;130;120" dur="9s" repeatCount="indefinite"/>
+        </circle>
+        <circle class="droplet" cx="290" cy="260" r="28">
+          <animate attributeName="cy" values="260;240;275;250;260" dur="8s" repeatCount="indefinite"/>
+        </circle>
+        <circle class="droplet" cx="290" cy="140" r="18">
+          <animate attributeName="cx" values="290;275;300;280;290" dur="10s" repeatCount="indefinite"/>
+        </circle>
+        <circle class="droplet" cx="110" cy="280" r="16">
+          <animate attributeName="r" values="16;22;14;20;16" dur="6s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+    </svg>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 07 / 10 · LIQUID</div>
+    <h2>Molten gold<br/>as <em>medium</em>.</h2>
+    <p class="desc">Every transition is a morph. SVG blobs swallow the screen and resolve into pages. Work pieces live inside wobbling droplets. The cursor leaves a mercury trail. The digits on the metrics literally ripple. The dreamlike, fluid version.</p>
+    <div class="traits">
+      <span class="trait">SVG morph</span>
+      <span class="trait">Gooey filter</span>
+      <span class="trait">Mercury cursor</span>
+      <span class="trait">Fluid</span>
+    </div>
+    <a class="enter" href="site-07-liquid/index.html"><span>Enter · Liquid</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 08 BRUTAL -->
+<section class="concept rev" id="c08">
+  <div class="preview pv-brutal">
+    <div class="slam"><span class="hi">THIRTY-TWO</span><br/>CLIENTS.<br/><span class="inv">ONE</span> AGENCY.<br/>NO EXCUSES.</div>
+    <div class="meta">loc/bengaluru · ind/digital · yr/2023-25</div>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 08 / 10 · BRUTAL</div>
+    <h2>Loud,<br/><em>deliberately</em>.</h2>
+    <p class="desc">A brutalist manifesto. Archivo Black slams. Marquees in opposite directions. Glitch scramble on hover. Rotated grids, invert-stripe sections, chromatic aberration. A site that doesn't care if you like it — but you will remember it. The all-out unconventional one.</p>
+    <div class="traits">
+      <span class="trait">Brutalist</span>
+      <span class="trait">Glitch</span>
+      <span class="trait">Marquees</span>
+      <span class="trait">Invert stripes</span>
+    </div>
+    <a class="enter" href="site-08-brutal/index.html"><span>Enter · Brutal</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 09 DEPTH -->
+<section class="concept" id="c09">
+  <div class="preview pv-depth">
+    <div class="layer l1"></div>
+    <div class="layer l2">
+      <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+        <path d="M0 100 L20 70 L40 80 L60 55 L80 65 L110 40 L140 60 L170 35 L200 55 L230 30 L260 50 L290 25 L320 45 L350 30 L380 50 L400 40 L400 100 Z" fill="rgba(212,175,55,0.3)" stroke="rgba(212,175,55,0.6)" stroke-width="0.5"/>
+      </svg>
+    </div>
+    <div class="monolith"></div>
+    <div class="layer l3"></div>
+    <div class="fg"></div>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 09 / 10 · DEPTH</div>
+    <h2>A camera<br/>that <em>dollies</em>.</h2>
+    <p class="desc">Five-layer cinematic parallax. Thirty-two client "rooms" arranged in depth; the camera dives from room to room as you scroll or move the cursor. Monoliths, fog, gold spotlights, silhouetted skylines. Peering into an art installation, not scrolling a website.</p>
+    <div class="traits">
+      <span class="trait">Parallax · 5 layers</span>
+      <span class="trait">Camera dolly</span>
+      <span class="trait">Cinematic</span>
+      <span class="trait">Monolith rooms</span>
+    </div>
+    <a class="enter" href="site-09-depth/index.html"><span>Enter · Depth</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- 10 INFINITE -->
+<section class="concept rev" id="c10">
+  <div class="preview pv-infinite">
+    <svg class="links" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="100" y1="70" x2="260" y2="160"/>
+      <line x1="260" y1="160" x2="110" y2="220"/>
+      <line x1="270" y1="85" x2="260" y2="160"/>
+      <line x1="110" y1="220" x2="100" y2="70"/>
+    </svg>
+    <div class="node n1">07 · Kuwait Falcon</div>
+    <div class="node n2">14 · Sydney Harbour</div>
+    <div class="node n3">22 · Koramangala Tech</div>
+    <div class="node n4">11 · Emirates Gold</div>
+    <div class="crosshair"></div>
+  </div>
+  <div class="meta-block">
+    <div class="num">Concept 10 / 10 · INFINITE</div>
+    <h2>The whole thing,<br/><em>at once</em>.</h2>
+    <p class="desc">A Figma-like pannable, zoomable infinite canvas. All thirty-two clients scattered across a plane, connected by constellation lines. Drag to explore. Pinch to zoom. Dive into any node. A mini-map in the corner keeps you oriented. The exploratory version.</p>
+    <div class="traits">
+      <span class="trait">Pan &amp; zoom</span>
+      <span class="trait">Minimap</span>
+      <span class="trait">Constellations</span>
+      <span class="trait">Spatial</span>
+    </div>
+    <a class="enter" href="site-10-infinite/index.html"><span>Enter · Infinite</span><span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div>NOIR &amp; CO. · Private Index · <span class="sig">Ten concepts</span> · 330 pages · Bangalore</div>
+  <div>v1.0 · Internal review</div>
+</footer>
+
+<script>
+  // Simple reveal-on-scroll for concept sections
+  const sections = document.querySelectorAll('.concept');
+  sections.forEach(s => { s.style.opacity = '0'; s.style.transform = 'translateY(30px)'; s.style.transition = 'opacity 0.9s ease, transform 0.9s cubic-bezier(0.2,0.9,0.2,1)'; });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>

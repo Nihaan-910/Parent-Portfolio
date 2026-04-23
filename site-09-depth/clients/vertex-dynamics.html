@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vertex Dynamics — NOIR & CO. · Room 01</title>
+<meta name="description" content="Rebuilt a cloud-first platform narrative for a Series C infrastructure company, translating deeply technical capabilities into a storytelling-driven marketing surface.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  :root{ --tint:#D4AF37; --tint-soft: rgba(212,175,55,0.28); --tint-ghost: rgba(212,175,55,0.12); }
+  .stage{--tint-soft: rgba(212,175,55,0.28);}
+  .sun{background: radial-gradient(circle, rgba(212,175,55,0.38) 0%, rgba(212,175,55,0.1) 30%, transparent 60%);}
+  .sun-disc{border-color: rgba(212,175,55,0.6); box-shadow: 0 0 80px rgba(212,175,55,0.25), inset 0 0 60px rgba(212,175,55,0.15);}
+  .monolith{border-color: rgba(212,175,55,0.5);} .monolith::before{color:#D4AF37;}
+  .fog-1{background: linear-gradient(180deg, transparent 0%, rgba(40,40,50,0.35) 45%, rgba(212,175,55,0.18) 100%);}
+  .fog-3{background: radial-gradient(ellipse at 60% 50%, rgba(212,175,55,0.14) 0%, transparent 70%);}
+  .hero-client-id,.station-tag,.station-index,.pillar-value,.pillar-inscription,.testimonial-quote .author,.testimonial-quote .mark,.enter-hint,.room-idx{color:#D4AF37;}
+  .pillar{border-color: rgba(212,175,55,0.35);}
+  .pillar-cap{border-color: rgba(212,175,55,0.4);}
+  .pillar-base{border-color: rgba(212,175,55,0.3);}
+  .pillar::before{border-color: rgba(212,175,55,0.2);}
+  .hero-client-meta span + span::before{background:#D4AF37;}
+  .hero-scroll-hint .line{background: linear-gradient(180deg, #D4AF37 0%, transparent 100%);}
+  .station-plaque::before{border-color: rgba(212,175,55,0.25);}
+  .room-nav-card:hover{border-color:#D4AF37;}
+  .testimonial-spotlight{background: linear-gradient(180deg, rgba(212,175,55,0.14) 0%, transparent 60%);}
+</style>
+</head>
+<body data-page="client" class="client-page">
+<div class="cursor"></div><div class="cursor-dot"></div>
+<div class="stage room-tinted" aria-hidden="true">
+  <div class="layer layer-1" data-layer="1"><div class="sun"></div><div class="sun-disc"></div><div class="starfield"></div></div>
+  <div class="layer layer-2" data-layer="2">
+    <svg class="skyline-far" viewBox="0 0 1600 400" preserveAspectRatio="none">
+      <defs><linearGradient id="farFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#020203"/></linearGradient></defs>
+      <path d="M0,400 L0,280 L60,280 L60,230 L130,230 L130,290 L200,290 L200,210 L250,210 L250,260 L330,260 L330,180 L400,180 L400,240 L470,240 L470,150 L540,150 L540,220 L640,220 L640,170 L720,170 L720,250 L800,250 L800,120 L870,120 L870,200 L950,200 L950,170 L1030,170 L1030,240 L1100,240 L1100,190 L1190,190 L1190,260 L1280,260 L1280,170 L1360,170 L1360,220 L1440,220 L1440,180 L1520,180 L1520,250 L1600,250 L1600,400 Z" fill="url(#farFill)" stroke="#D4AF37" stroke-width=".5" opacity=".9"/>
+    </svg>
+  </div>
+  <div class="layer layer-3" data-layer="3">
+    <div class="monoliths">
+      <div class="monolith" data-num="01" style="height:180px;"></div>
+      <div class="monolith" data-num="32" style="height:260px;"></div>
+      <div class="monolith" data-num="02" style="height:210px;"></div>
+      <div class="monolith" data-num="01" style="height:240px;"></div>
+      <div class="monolith" data-num="32" style="height:190px;"></div>
+      <div class="monolith" data-num="02" style="height:250px;"></div>
+      <div class="monolith" data-num="01" style="height:220px;"></div>
+    </div>
+  </div>
+  <div class="layer layer-4" data-layer="4">
+    <svg class="skyline-near" viewBox="0 0 1600 500" preserveAspectRatio="none">
+      <defs><linearGradient id="nearFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080808"/><stop offset="1" stop-color="#010102"/></linearGradient></defs>
+      <path d="M0,500 L0,360 L90,360 L90,300 L170,300 L170,380 L260,380 L260,280 L350,280 L350,350 L430,350 L430,260 L540,260 L540,340 L650,340 L650,290 L760,290 L760,380 L860,380 L860,270 L970,270 L970,340 L1070,340 L1070,300 L1180,300 L1180,370 L1280,370 L1280,280 L1380,280 L1380,350 L1480,350 L1480,310 L1600,310 L1600,500 Z" fill="url(#nearFill)" stroke="#D4AF37" stroke-width=".6" opacity=".95"/>
+    </svg>
+    <div class="fog fog-1"></div><div class="fog fog-2"></div><div class="fog fog-3"></div>
+  </div>
+</div>
+<div class="vignette"></div>
+<a class="exit-link" data-hover href="../index.html"><span class="arrow"></span> exit room</a>
+<div class="ui-top-right">
+  <div class="depth-meter"><div class="depth-meter-fill"></div></div>
+  <div class="room-counter"><span class="current">01</span> <span class="total">/ 32</span></div>
+</div>
+<div class="ui-bottom-center"><span>scroll to descend</span><span class="dot"></span><span>room 01</span></div>
+<main class="scroll-scenes">
+  <section class="hero-scene">
+    <div class="hero-plaque reveal">
+      <div class="hero-client-id">ROOM 01 · NORTH AMERICA</div>
+      <h1 class="hero-client-name">Vertex Dynamics</h1>
+      <div class="hero-client-tagline">Infrastructure at scale.</div>
+      <div class="hero-client-meta">
+        <span>Enterprise Tech</span><span>New York, USA</span><span>Since 2023</span>
+      </div>
+    </div>
+    <div class="hero-scroll-hint"><span>scroll</span><span class="line"></span></div>
+  </section>
+  <section class="station align-left">
+    <div class="station-inner reveal">
+      <div class="station-index">I · STATION</div>
+      <div class="station-plaque">
+        <h2 class="station-title">The brand mark</h2>
+        <p class="station-body">A refined visual system built around Vertex's particular gravity — a logotype that reads quiet but holds the room, a restrained palette, and type that behaves under pressure.</p>
+        <div class="station-tag">Brand · Identity</div>
+      </div>
+    </div>
+    <div class="diorama reveal" data-layer="5">
+      <div class="diorama-stage"><div class="diorama-shadow"></div><div class="diorama-floor"></div>
+        <div class="diorama-float"><svg viewBox="0 0 400 400" fill="none"><defs><radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D4AF37" stop-opacity=".4"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="170" fill="url(#g1)"/><circle cx="200" cy="200" r="110" stroke="#D4AF37" stroke-width="1" fill="none" opacity=".8"/><circle cx="200" cy="200" r="60" stroke="#C0C0C0" stroke-width="1" fill="none"/><text x="200" y="215" text-anchor="middle" font-family="Cormorant Garamond" font-size="54" font-style="italic" fill="#D4AF37">N</text><line x1="80" y1="320" x2="320" y2="320" stroke="#D4AF37" stroke-width=".5" opacity=".6"/><text x="200" y="345" text-anchor="middle" font-family="Inter" font-size="9" letter-spacing="6" fill="#C0C0C0">IDENTITY</text></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="station align-right">
+    <div class="station-inner reveal">
+      <div class="station-index">II · STATION</div>
+      <div class="station-plaque">
+        <h2 class="station-title">The digital surface</h2>
+        <p class="station-body">A site built like an instrument: every state choreographed, every transition motivated, every section sized to carry weight. Built for Enterprise Tech audiences who notice detail.</p>
+        <div class="station-tag">Web · Product</div>
+      </div>
+    </div>
+    <div class="diorama reveal" data-layer="5">
+      <div class="diorama-stage"><div class="diorama-shadow"></div><div class="diorama-floor"></div>
+        <div class="diorama-float"><svg viewBox="0 0 400 400" fill="none"><rect x="40" y="60" width="320" height="260" fill="#0a0a0a" stroke="#D4AF37" stroke-width="1"/><rect x="50" y="70" width="300" height="30" fill="#111" stroke="#1a1a1a" stroke-width=".5"/><circle cx="65" cy="85" r="3" fill="#D4AF37" opacity=".7"/><circle cx="78" cy="85" r="3" fill="#C0C0C0" opacity=".4"/><circle cx="91" cy="85" r="3" fill="#C0C0C0" opacity=".4"/><rect x="60" y="115" width="180" height="10" fill="#D4AF37" opacity=".9"/><rect x="60" y="135" width="120" height="5" fill="#C0C0C0" opacity=".6"/><rect x="60" y="150" width="220" height="3" fill="#C0C0C0" opacity=".3"/><rect x="60" y="160" width="210" height="3" fill="#C0C0C0" opacity=".3"/><rect x="60" y="170" width="180" height="3" fill="#C0C0C0" opacity=".3"/><rect x="60" y="200" width="80" height="80" fill="#151515" stroke="#D4AF37" stroke-width=".5"/><rect x="150" y="200" width="80" height="80" fill="#151515" stroke="#D4AF37" stroke-width=".5"/><rect x="240" y="200" width="80" height="80" fill="#151515" stroke="#D4AF37" stroke-width=".5"/></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="station align-left">
+    <div class="station-inner reveal">
+      <div class="station-index">III · STATION</div>
+      <div class="station-plaque">
+        <h2 class="station-title">AI automation layer</h2>
+        <p class="station-body">A quiet backbone of automations — content triage, lead enrichment, asset pipelines — that returns the team's hours to the work only humans do.</p>
+        <div class="station-tag">Software · AI</div>
+      </div>
+    </div>
+    <div class="diorama reveal" data-layer="5">
+      <div class="diorama-stage"><div class="diorama-shadow"></div><div class="diorama-floor"></div>
+        <div class="diorama-float"><svg viewBox="0 0 400 400" fill="none"><circle cx="200" cy="200" r="140" stroke="#D4AF37" stroke-width=".6" opacity=".4" fill="none"/><circle cx="200" cy="200" r="95" stroke="#D4AF37" stroke-width=".6" opacity=".6" fill="none"/><circle cx="200" cy="200" r="50" stroke="#D4AF37" stroke-width="1" fill="none"/><circle cx="200" cy="200" r="5" fill="#D4AF37"/><g stroke="#D4AF37" stroke-width=".5" opacity=".8"><line x1="60" y1="200" x2="150" y2="200"/><line x1="250" y1="200" x2="340" y2="200"/><line x1="200" y1="60" x2="200" y2="150"/><line x1="200" y1="250" x2="200" y2="340"/></g><g fill="#D4AF37"><circle cx="60" cy="200" r="3"/><circle cx="340" cy="200" r="3"/><circle cx="200" cy="60" r="3"/><circle cx="200" cy="340" r="3"/></g></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="station align-right">
+    <div class="station-inner reveal">
+      <div class="station-index">IV · STATION</div>
+      <div class="station-plaque">
+        <h2 class="station-title">Operational dashboard</h2>
+        <p class="station-body">A single-pane dashboard that collapses six legacy reports into a view that leadership actually opens. Alerts routed to the people who can act on them.</p>
+        <div class="station-tag">Software · Ops</div>
+      </div>
+    </div>
+    <div class="diorama reveal" data-layer="5">
+      <div class="diorama-stage"><div class="diorama-shadow"></div><div class="diorama-floor"></div>
+        <div class="diorama-float"><svg viewBox="0 0 400 400" fill="none"><rect x="40" y="50" width="320" height="300" fill="#0a0a0a" stroke="#D4AF37" stroke-width="1"/><rect x="60" y="70" width="90" height="60" fill="#111" stroke="#1a1a1a"/><text x="105" y="105" text-anchor="middle" font-family="Cormorant Garamond" font-size="24" fill="#D4AF37">284%</text><rect x="160" y="70" width="90" height="60" fill="#111" stroke="#1a1a1a"/><text x="205" y="105" text-anchor="middle" font-family="Cormorant Garamond" font-size="24" fill="#D4AF37">12M</text><rect x="260" y="70" width="90" height="60" fill="#111" stroke="#1a1a1a"/><text x="305" y="105" text-anchor="middle" font-family="Cormorant Garamond" font-size="24" fill="#D4AF37">147</text><polyline points="60,290 100,250 140,270 180,220 220,240 260,200 300,210 340,180" stroke="#D4AF37" stroke-width="1" fill="none"/></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="station align-left">
+    <div class="station-inner reveal">
+      <div class="station-index">V · STATION</div>
+      <div class="station-plaque">
+        <h2 class="station-title">Brand guidelines</h2>
+        <p class="station-body">A 160-page volume — part manual, part manifesto — that translates the brand from instinct into a system a fifty-person org can carry forward.</p>
+        <div class="station-tag">Systems</div>
+      </div>
+    </div>
+    <div class="diorama reveal" data-layer="5">
+      <div class="diorama-stage"><div class="diorama-shadow"></div><div class="diorama-floor"></div>
+        <div class="diorama-float"><svg viewBox="0 0 400 400" fill="none"><rect x="80" y="70" width="160" height="260" fill="#0a0a0a" stroke="#D4AF37" stroke-width="1"/><rect x="130" y="90" width="180" height="260" fill="#111" stroke="#D4AF37" stroke-width="1"/><text x="150" y="130" font-family="Cormorant Garamond" font-size="32" fill="#D4AF37" font-style="italic">N</text><line x1="150" y1="145" x2="290" y2="145" stroke="#D4AF37" stroke-width=".5"/><g stroke="#C0C0C0" stroke-width=".4" opacity=".4"><line x1="150" y1="170" x2="290" y2="170"/><line x1="150" y1="185" x2="290" y2="185"/><line x1="150" y1="200" x2="270" y2="200"/><line x1="150" y1="215" x2="290" y2="215"/></g><text x="150" y="325" font-family="Inter" font-size="9" letter-spacing="4" fill="#D4AF37">VOL 01 — BRAND SYSTEM</text></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="station align-right">
+    <div class="station-inner reveal">
+      <div class="station-index">VI · STATION</div>
+      <div class="station-plaque">
+        <h2 class="station-title">The voice</h2>
+        <p class="station-body">Copy guidelines that read like a design system — vocabulary, forbidden words, tonal axes. A voice that scales across thirty contributors without thinning.</p>
+        <div class="station-tag">Editorial</div>
+      </div>
+    </div>
+    <div class="diorama reveal" data-layer="5">
+      <div class="diorama-stage"><div class="diorama-shadow"></div><div class="diorama-floor"></div>
+        <div class="diorama-float"><svg viewBox="0 0 400 400" fill="none"><rect x="70" y="60" width="260" height="280" fill="#0a0a0a" stroke="#D4AF37" stroke-width="1"/><text x="90" y="110" font-family="Cormorant Garamond" font-size="28" fill="#D4AF37" font-style="italic">"...voice"</text><g stroke="#C0C0C0" stroke-width=".4" opacity=".4"><line x1="90" y1="140" x2="310" y2="140"/><line x1="90" y1="155" x2="310" y2="155"/><line x1="90" y1="170" x2="290" y2="170"/><line x1="90" y1="185" x2="310" y2="185"/><line x1="90" y1="200" x2="270" y2="200"/><line x1="90" y1="230" x2="310" y2="230"/><line x1="90" y1="245" x2="310" y2="245"/></g><text x="90" y="320" font-family="Inter" font-size="9" letter-spacing="5" fill="#D4AF37">— EDITORIAL VOICE</text></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="station align-left">
+    <div class="station-inner reveal">
+      <div class="station-index">VII · STATION</div>
+      <div class="station-plaque">
+        <h2 class="station-title">Revenue operations</h2>
+        <p class="station-body">CRM rebuilt from the ground up, lifecycle stages simplified, and a handoff ritual between marketing and sales that stopped losing deals in the seam.</p>
+        <div class="station-tag">Enablement</div>
+      </div>
+    </div>
+    <div class="diorama reveal" data-layer="5">
+      <div class="diorama-stage"><div class="diorama-shadow"></div><div class="diorama-floor"></div>
+        <div class="diorama-float"><svg viewBox="0 0 400 400" fill="none"><rect x="60" y="80" width="80" height="80" fill="#0a0a0a" stroke="#D4AF37"/><rect x="260" y="80" width="80" height="80" fill="#0a0a0a" stroke="#D4AF37"/><rect x="60" y="240" width="80" height="80" fill="#0a0a0a" stroke="#D4AF37"/><rect x="260" y="240" width="80" height="80" fill="#0a0a0a" stroke="#D4AF37"/><circle cx="200" cy="200" r="30" fill="#D4AF37" opacity=".8"/><g stroke="#D4AF37" stroke-width=".6"><line x1="140" y1="120" x2="175" y2="180"/><line x1="260" y1="120" x2="225" y2="180"/><line x1="140" y1="280" x2="175" y2="220"/><line x1="260" y1="280" x2="225" y2="220"/></g><text x="200" y="205" text-anchor="middle" font-family="Cormorant Garamond" font-size="14" fill="#050505">OPS</text></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="station align-right">
+    <div class="station-inner reveal">
+      <div class="station-index">VIII · STATION</div>
+      <div class="station-plaque">
+        <h2 class="station-title">Film language</h2>
+        <p class="station-body">A short film and a set of cut-downs that established the visual register — slow pans, inheritance-era grading, just enough movement to feel alive.</p>
+        <div class="station-tag">Production</div>
+      </div>
+    </div>
+    <div class="diorama reveal" data-layer="5">
+      <div class="diorama-stage"><div class="diorama-shadow"></div><div class="diorama-floor"></div>
+        <div class="diorama-float"><svg viewBox="0 0 400 400" fill="none"><rect x="40" y="110" width="320" height="180" fill="#050505" stroke="#D4AF37" stroke-width="1"/><g fill="#0a0a0a" stroke="#D4AF37" stroke-width=".5"><rect x="50" y="120" width="20" height="15"/><rect x="50" y="265" width="20" height="15"/><rect x="330" y="120" width="20" height="15"/><rect x="330" y="265" width="20" height="15"/></g><polygon points="180,160 180,240 240,200" fill="#D4AF37" opacity=".8"/><circle cx="200" cy="200" r="60" stroke="#D4AF37" stroke-width=".6" opacity=".4" fill="none"/><text x="200" y="345" text-anchor="middle" font-family="Inter" font-size="9" letter-spacing="5" fill="#C0C0C0">FILM · 00:42</text></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="metrics-room">
+    <div class="metrics-intro reveal">
+      <div class="eyebrow">THE METRICS ROOM · OUTCOME</div>
+      <h2 class="title">What the work moved.</h2>
+    </div>
+    <div class="metrics-floor">
+      <div class="metrics-pillars">
+        <div class="pillar reveal"><div class="pillar-cap"></div><div class="pillar-inscription">I.</div><div class="pillar-value">+284%</div><div class="pillar-label">GROWTH</div><div class="pillar-base"></div></div>
+        <div class="pillar reveal"><div class="pillar-cap"></div><div class="pillar-inscription">II.</div><div class="pillar-value">12.4M</div><div class="pillar-label">AUDIENCE REACH</div><div class="pillar-base"></div></div>
+        <div class="pillar reveal"><div class="pillar-cap"></div><div class="pillar-inscription">III.</div><div class="pillar-value">+147%</div><div class="pillar-label">ENGAGEMENT</div><div class="pillar-base"></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="testimonial-chamber">
+    <div class="testimonial-spotlight"></div>
+    <div class="testimonial-quote reveal">
+      <div class="mark">&ldquo;</div>
+      <div class="body">NOIR took our dense, engineer-first product and gave it a voice the boardroom could finally hear.</div>
+      <div class="author">— CMO, Vertex Dynamics</div>
+    </div>
+  </section>
+  <section class="exit-scene">
+    <div class="reveal">
+      <div class="eyebrow">THE EXIT · CONTINUE</div>
+      <h2 class="title">Step into the next room.</h2>
+    </div>
+    <div class="room-nav reveal">
+      <a class="room-nav-card" data-hover data-href="goa-getaways.html" style="--tint-ghost: rgba(6,182,212,0.1)">
+        <div class="ghost"></div><div class="mini-mono"></div>
+        <div class="pos">← PREVIOUS ROOM · 32</div>
+        <div class="nm">Goa Getaways</div>
+        <div class="tg">Slow, with Wi-Fi.</div>
+        <div class="loc">Goa, India</div>
+      </a>
+      <a class="room-nav-card" data-hover data-href="meridian-capital.html" style="--tint-ghost: rgba(184,134,11,0.1)">
+        <div class="ghost"></div><div class="mini-mono"></div>
+        <div class="pos">NEXT ROOM · 02 →</div>
+        <div class="nm">Meridian Capital</div>
+        <div class="tg">Capital with conviction.</div>
+        <div class="loc">San Francisco, USA</div>
+      </a>
+    </div>
+    <a class="home-return" data-hover href="../index.html"><span class="dot"></span><span>return to the foyer</span><span class="dot"></span></a>
+  </section>
+</main>
+<div class="dive-flash"></div><div class="dive-overlay"></div>
+<script src="../data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

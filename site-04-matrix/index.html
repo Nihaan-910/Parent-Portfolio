@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>noir-os · terminal</title>
+  <meta name="description" content="NOIR & CO. — a terminal-first portfolio. 32 clients. Type help to begin." />
+
+  <!-- Monospace type -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="screen">
+
+    <!-- Window chrome -->
+    <div class="chrome" aria-hidden="true">
+      <span class="chrome-dots"><span></span><span></span><span></span></span>
+      <span class="chrome-title">noir-os  ·  <b>terminal</b>  —  /bin/noir-shell</span>
+      <span class="chrome-meta">tty0 · 80x24</span>
+    </div>
+
+    <!-- The terminal -->
+    <main class="terminal" id="terminal" aria-live="polite"></main>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay" aria-hidden="true">
+      <div class="loading-title">LOADING CLIENT</div>
+      <div class="loading-client"></div>
+      <div class="loading-ascii"></div>
+      <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+      <div class="loading-pct">[   0% ]</div>
+      <div class="loading-log">> resolving route...</div>
+    </div>
+
+    <!-- Bottom status bar -->
+    <footer class="statusbar" role="status"></footer>
+
+    <!-- CRT layers -->
+    <div class="crt-vignette"></div>
+    <div class="crt-scanlines"></div>
+    <div class="crt-flicker"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
